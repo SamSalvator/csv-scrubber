@@ -1,0 +1,5 @@
+# CSV Scrubbing Toolkit dependencies
+# Install: pip3 install -r requirements.txt
+
+requests>=2.28.0,<3
+python-dotenv>=1.0.0,<2

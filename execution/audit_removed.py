@@ -1,8 +1,10 @@
 import csv
 import os
+import sys
 
-file_path = "removed_rows.csv"
-full_path = os.path.join(os.getcwd(), "execution", file_path)
+# Default: removed_rows.csv in project root; or pass path as first argument
+file_path = sys.argv[1] if len(sys.argv) > 1 else "removed_rows.csv"
+full_path = os.path.join(os.getcwd(), file_path) if not os.path.isabs(file_path) else file_path
 
 print(f"Reading removed rows from: {full_path}")
 

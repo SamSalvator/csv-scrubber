@@ -1,14 +1,22 @@
+import os
+import sys
+
+from dotenv import load_dotenv
+
 import requests
 import json
 
-API_KEY = "Vp5D0Rr0MKBSMlev6rFlVZ6aCW9YDOZelvMVdQGf"
-BASE_URL = "https://app.landlineremover.com/api/check-number"
+load_dotenv()
 
-TEST_NUMBER = "2025550100" # Dummy
+BASE_URL = "https://app.landlineremover.com/api/check-number"
+TEST_NUMBER = "2025550100"  # Dummy
 
 def test_connection():
-    # Construct URL with params as shown in screenshot
-    url = f"{BASE_URL}?apikey={API_KEY}&number={TEST_NUMBER}"
+    api_key = os.environ.get("LANDLINEREMOVER_API_KEY")
+    if not api_key or not api_key.strip():
+        print("Error: Set LANDLINEREMOVER_API_KEY in .env (copy .env.example to .env and add your key).")
+        sys.exit(1)
+    url = f"{BASE_URL}?apikey={api_key}&number={TEST_NUMBER}"
     print(f"Testing URL: {url}")
     
     try:

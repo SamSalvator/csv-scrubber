@@ -1,18 +1,23 @@
 import csv
-import requests
-import time
-import argparse
 import os
 import re
+import sys
+import time
+import argparse
 import concurrent.futures
 import threading
 
+from dotenv import load_dotenv
+
+import requests
+
+load_dotenv()
+
 # Configuration
-API_KEY = "Vp5D0Rr0MKBSMlev6rFlVZ6aCW9YDOZelvMVdQGf"
 BASE_URL = "https://app.landlineremover.com/api/check-number"
 INPUT_FILE = "Google scraped   for OC growth - HVAC 13K.csv"
 OUTPUT_FILE = "Google scraped   for OC growth - HVAC 13K VERIFIED CELL PHONES.csv"
-MAX_WORKERS = 20  # Number of parallel threads
+MAX_WORKERS = int(os.environ.get("MAX_WORKERS", "20"))
 
 def clean_phone_number(phone):
     """
@@ -29,9 +34,12 @@ def check_number(phone_number, retries=3):
     Checks a phone number against the Landline Remover API.
     Returns the classification (e.g., 'Cell Phone', 'Landline', 'VoIP') or None if error.
     """
+    api_key = os.environ.get("LANDLINEREMOVER_API_KEY")
+    if not api_key:
+        return None
     url = BASE_URL
     params = {
-        'apikey': API_KEY,
+        'apikey': api_key,
         'number': phone_number
     }
     
@@ -94,6 +102,10 @@ def process_row(row):
     return None, True # True means we processed it, even if filtered out
 
 def main():
+    if not os.environ.get("LANDLINEREMOVER_API_KEY") or not os.environ.get("LANDLINEREMOVER_API_KEY").strip():
+        print("Error: Set LANDLINEREMOVER_API_KEY in .env (copy .env.example to .env and add your key).")
+        sys.exit(1)
+
     parser = argparse.ArgumentParser(description="Verify phone numbers in CSV.")
     parser.add_argument("--test-limit", type=int, default=0, help="Number of rows to test.")
     args = parser.parse_args()
