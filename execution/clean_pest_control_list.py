@@ -110,7 +110,7 @@ def clean_contacts():
                     clean_writer.writerow(row)
 
     except FileNotFoundError:
-        print(f"Error: Input file found at {input_path}")
+        print(f"Error: Input file not found at {input_path}")
         return
     except Exception as e:
         print(f"An error occurred: {e}")

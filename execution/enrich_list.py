@@ -1,19 +1,27 @@
 import csv
 import json
-import requests
-import time
 import os
+import sys
+import time
+
+from dotenv import load_dotenv
+
+import requests
+
+load_dotenv()
 
 # Configuration
 INPUT_FILE = "anti gravity workflows/execution/cleaned_solar_list.csv"
 OUTPUT_FILE = "anti gravity workflows/execution/enriched_solar_list.csv"
-API_KEY = "fc-5a5a9156ac4f46e7928ebe065f2bd8ef"
 Limit = None  # Set to None to process all
 
 def get_personalized_message(name, description, website):
+    api_key = os.environ.get("FIRECRAWL_API_KEY")
+    if not api_key or not api_key.strip():
+        raise ValueError("Set FIRECRAWL_API_KEY in .env (copy .env.example to .env and add your key).")
     url = "https://api.firecrawl.dev/v1/extract"
     headers = {
-        "Authorization": f"Bearer {API_KEY}",
+        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json"
     }
     
@@ -160,6 +168,9 @@ containing the personalized message.
         return None
 
 def main():
+    if not os.environ.get("FIRECRAWL_API_KEY") or not os.environ.get("FIRECRAWL_API_KEY").strip():
+        print("Error: Set FIRECRAWL_API_KEY in .env (copy .env.example to .env and add your key).")
+        sys.exit(1)
     if not os.path.exists(INPUT_FILE):
         print(f"Input file not found: {INPUT_FILE}")
         return

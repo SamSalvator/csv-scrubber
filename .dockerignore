@@ -1,0 +1,18 @@
+# Do not copy into the image
+.env
+.env.local
+.env.*
+!.env.example
+.git
+.gitignore
+*.csv
+.tmp
+*.tmp
+.venv
+venv
+__pycache__
+*.pyc
+.idea
+.vscode
+.gemini
+*.plan.md

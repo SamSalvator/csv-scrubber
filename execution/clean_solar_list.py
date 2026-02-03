@@ -11,7 +11,7 @@ INCLUDE_KEYWORDS = ["solar", "roof", "panel", "energy", "photovoltaic", "inverte
 EXCLUDE_KEYWORDS = ["electric", "electrical", "electrician"]
 
 def clean_contacts():
-    base_dir = os.path.join(os.getcwd(), "execution")
+    base_dir = os.getcwd()
     input_path = os.path.join(base_dir, INPUT_FILE)
     output_clean_path = os.path.join(base_dir, OUTPUT_CLEAN)
     output_removed_path = os.path.join(base_dir, OUTPUT_REMOVED)
@@ -79,7 +79,7 @@ def clean_contacts():
                     clean_writer.writerow(row)
 
     except FileNotFoundError:
-        print(f"Error: Input file found at {input_path}")
+        print(f"Error: Input file not found at {input_path}")
         return
     except Exception as e:
         print(f"An error occurred: {e}")
